@@ -8,12 +8,13 @@
 @use "normalizer";
 
 @use "animation";
+@use "mixins";
 
 @use "fonts";
 @use "variables";
 
 @use "globals";
-@use "mixins";
+@use "local";
 
 // Основные Стили
 

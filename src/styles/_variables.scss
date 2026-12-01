@@ -2,9 +2,12 @@
 
 :root{
 
-  // Секционные Отступы
+  // Секционные Отступы + Контейнер
 
   --section-spacing: clamp(2rem, 5vw, 6rem);
+
+  --container-padding: 16px;
+  --container-width: 1440px;
 
   // Темы + Цвета
 

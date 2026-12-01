@@ -269,6 +269,8 @@ svg * {
 }
 :root {
   --section-spacing: clamp(2rem, 5vw, 6rem);
+  --container-padding: 16px;
+  --container-width: 1440px;
   color-scheme: light dark;
   --color-primary: light-dark(#0B0C10,#F6F7F9);
   --color-secondary: light-dark(#0B0C10,#F8F9FA);
@@ -326,13 +328,13 @@ h2, h3, h4 {
   line-height: var(--line_height-title);
 }
 
-h1 {
+/*h1{
   font-family: var(--font_family-Hero);
   font-weight: var(--font_weight-Hero);
+
   color: var(--color-secondary);
   line-height: var(--line_height-Hero);
-}
-
+}*/
 button {
   padding: 0;
   background-color: transparent;
