@@ -1,12 +1,19 @@
 
 // Дополнительные Стили
 
+@use "utils";
+@use "media";
+
 @use "abstracts";
+@use "normalizer";
+
+@use "animation";
+
 @use "fonts";
 @use "variables";
+
 @use "globals";
 @use "mixins";
-@use "utils";
 
 // Основные Стили
 

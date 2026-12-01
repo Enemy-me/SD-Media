@@ -1,0 +1,148 @@
+
+@use "sass:math";
+@use "sass:string";
+@use "sass:meta";
+
+
+@mixin hover {
+
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:hover, :focus-visible) {
+      @content;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    &:is(:active, :focus-visible) {
+      transition-duration: 0s;
+      @content;
+    }
+  }
+}
+
+
+@mixin reset-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:where(:hover, :focus-visible, :active, :visited) {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@mixin reset-button{
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: inherit;
+}
+
+
+// FLUID TYPOGRAPHY
+@mixin fluid-text($max-size, $min-size, $max-width, $min-width) {
+
+  // 1. Проверка единиц измерения
+  @each $value in ($max-size, $min-size, $max-width, $min-width) {
+    @if meta.type-of($value) == "number" and math.unit($value) != "px" {
+      @error "Numeric arguments must use px. CSS variables are also supported.";
+    }
+  }
+
+  // 2. Проверка диапазона ширины
+  @if meta.type-of($max-width) == "number" and
+      meta.type-of($min-width) == "number" {
+    @if $max-width <= $min-width {
+      @error "Maximum width must be greater than minimum width.";
+    }
+  }
+
+  // 3. Проверка размеров шрифта
+  @if meta.type-of($max-size) == "number" and
+      meta.type-of($min-size) == "number" {
+    @if $min-size <= 0px or $max-size < $min-size {
+      @error "Invalid fluid-text arguments.";
+    }
+  }
+
+  // 4. Перевод PX в REM
+  $min-css-size: $min-size;
+  $max-css-size: $max-size;
+
+  @if meta.type-of($min-size) == "number" {
+    $min-css-size: math.div($min-size, 16px) * 1rem;
+  }
+
+  @if meta.type-of($max-size) == "number" {
+    $max-css-size: math.div($max-size, 16px) * 1rem;
+  }
+
+  // 5. Проверка статических значений
+  $static-values:
+     meta.type-of($max-size) == "number" and
+    meta.type-of($min-size) == "number" and
+    meta.type-of($max-width) == "number" and
+    meta.type-of($min-width) == "number";
+
+  @if $static-values {
+
+    // 6. Разница диапазонов
+    $width-difference: $max-width - $min-width;
+    $size-difference: $max-size - $min-size;
+
+    // 7. Коэффициент роста
+    $slope: math.div($size-difference, $width-difference);
+
+    // 8. Точка пересечения
+    $intersection: math.div(
+      $min-size - ($slope * $min-width),
+      16px
+    ) * 1rem;
+
+    // 9. Коэффициент VW
+    $vw-slope: $slope * 100;
+
+    // 10. Fluid clamp
+    $fluid: string.unquote(
+       "clamp(#{$min-css-size}, calc(#{$intersection} + #{$vw-slope}vw), #{$max-css-size})"
+    );
+
+    font-size: $fluid;
+
+  } @else {
+
+    // 11. Переменная для прогресса
+    $progress: null;
+
+    // 12. Расчёт ширины диапазона
+    @if meta.type-of($max-width) == "number" and
+        meta.type-of($min-width) == "number" {
+
+      $width-difference: $max-width - $min-width;
+
+      $progress: string.unquote(
+         "((100vw - #{$min-width}) / #{$width-difference})"
+      );
+
+    } @else {
+
+      $progress: string.unquote(
+         "((100vw - #{$min-width}) / (#{$max-width} - #{$min-width}))"
+      );
+
+    }
+
+    // 13. Динамическая Fluid Formula
+    $fluid: string.unquote(
+       "clamp(#{$min-css-size}, calc(#{$min-css-size} + (#{$max-css-size} - #{$min-css-size}) * #{$progress}), #{$max-css-size})"
+    );
+
+    // 14. Fallback
+    font-size: $min-css-size;
+
+    // 15. Поддержка CSS
+    @supports (font-size: clamp(1rem, 2vw, 2rem)) {
+      font-size: $fluid;
+    }
+  }
+}

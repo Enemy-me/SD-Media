@@ -1,0 +1,8 @@
+
+@mixin dekstop($break: 1440px) { @media (max-width: $break) {@content;} }
+
+
+@mixin tablet($break: 1050px) { @media (max-width: $break) {@content;} }
+
+
+@mixin mobile($break: 768px) { @media (max-width: $break) {@content;} }

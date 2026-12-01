@@ -1,0 +1,63 @@
+
+@use  "./abstracts" as *;
+
+// Глобальные Стили
+
+body{
+  scroll-behavior: smooth;
+  font-synthesis: none;
+
+  font-family: var(--font_family-text);
+  font-weight: var(--font_weight-text);
+
+  line-height: var(--line_height-text);
+
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+// Отступы Секций
+
+section{
+  margin-block-end: var(--section-spacing);
+}
+
+section:first-of-type{
+  margin-block-start: var(--section-spacing);
+}
+
+// Индивидуальные Стили для Текста
+
+p{
+  @include fluid-text(var(--font_size-text),18px,1920px,1440px);
+}
+
+
+h2, h3, h4{
+  font-family: var(--font_family-title);
+  font-weight: var(--font_weight-title);
+  //@include fluid-text(var(--font_size-title),20px,1920px,1440px)
+
+  color: var(--color-secondary);
+  line-height: var(--line_height-title);
+}
+
+
+h1{
+  font-family: var(--font_family-Hero);
+  font-weight: var(--font_weight-Hero);
+
+  color: var(--color-secondary);
+  line-height: var(--line_height-Hero);
+}
+
+// Сбросы настроек браузера
+
+button{
+  @include reset-button();
+}
+
+a{
+  @include reset-link();
+}
+
