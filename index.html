@@ -108,7 +108,7 @@
 
    <h1 class="visually-hidden"> Услуги видеомонтажёра: монтаж видео для YouTube, Reels и Shorts на заказ </h1>
 
-   <header class="Site-Header"></header>
+<!--   <header class="Site-Header"></header>-->
 
    <main class="Site-Main">
 
@@ -117,10 +117,8 @@
       <section class="ABOUT_ME container">
 
          <div class="About-Body">
-            <h2 class="About-Body-Title"> Обо мне </h2>
-
-            <div class="About-Body-Text">
-
+            <h2 class="Body-Title"> Обо мне</h2>
+            <div class="Body-Text">
                <p>
                  Меня зовут Даниил и я монтажер  видео с опытом более года.
                  Очень люблю это дело и отвественно подхожу к своей работе.
@@ -128,28 +126,45 @@
                </p>
 
                <p>
-                  Для работы использую такие программы как Premiere Pro, After Effects, Photoshop.
+                  Для работы использую такие программы как: <br> Premiere Pro, After Effects, Photoshop.
                </p>
-
             </div>
          </div>
 
-         <picture class="About-Image">
+         <picture>
 
             <source srcset="./src/assets/images/format-webp/ABOUT-ME.webp" type="image/webp"/>
 
             <img src="./src/assets/images/source-files/ABOUT-ME_Source.jpg"
                  alt="Видеомонтажёр Даниил на вечерней набережной"
                  width="640" height="640"
-                 loading="lazy">
+                 loading="lazy"
+                 class="About-Image">
          </picture>
          
       </section>
 
    </main>
 
-   <footer class="Site-Footer">
-<!--      <span class="Footer-Text">© 2026 SD Media</span>-->
+   <!--  ═════ КОНТАКТЫ ═════   -->
+
+   <footer class="Site-Footer container">
+
+      <div class="Contact-Card">
+
+      <span class="Contact-Response_status">Отвечаю в течение дня </span> <!-- Таймер Ответа в течении какого то периода-->
+
+      <h2 class="Contact-Title Animation_text"> Опишите ваш ролик <br>
+         <span class="color-accent">соберу под вашу идею</span> <!-- Цепляющий Заголовок -->
+      </h2>
+
+      <p class="Contact-Description Animation_text hidden-mobile"> Опишите задачу и дедлайн. Подберу референсы в вашей тематике и озвучу цену.</p> <!-- Подробное Описание -->
+      <a href="https://t.me/danzieledit" target="_blank"  class="Contact-Button">Напишите мне в Telegram ;)</a> <!-- Кнопка(Ссылка) для отправки Telegram -->
+
+      <span class="Contact-Сopyright">© 2026 SD Media</span> <!-- Копирайт -->
+
+      </div>
+
    </footer>
 
 

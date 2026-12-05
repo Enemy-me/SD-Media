@@ -1,0 +1,68 @@
+@use "../abstracts" as *;
+
+.ABOUT_ME{
+  display: grid;
+  grid-template-columns:  [content] 1fr [image] 1fr;
+  justify-content: center;
+
+  @include fluid-padding(gap,88px,40px,1920,1440);
+
+  @include mobile(768px)
+  {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+}
+
+.About-Body{
+  @include fluid-padding(margin-left,30px,20px,1920px,1050px);
+}
+
+.About-Body,
+.About-Body > .Body-Text{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  //gap: 3.50rem;
+  @include fluid-padding(gap,60px,30px,1440,1050);
+
+  @include tablet(1050px)
+  {
+    @include fluid-padding(gap,30px,15px,1050,768);
+  }
+}
+
+.Body-Text{
+  @include fluid-text(26px,23px,1920,1440);
+  @include dekstop(1440px)
+  {
+    @include fluid-text(23px,19.5px,1440,1050);
+  }
+  @include tablet(1050px)
+  {
+    @include fluid-text(19.5px,16px,1050,768);
+  }
+}
+.Body-Title{
+  font-family: var(--font_family-About_Me);
+  @include fluid-text(70px,50px,1440,1050);
+
+  line-height: var(--line_height-title);
+  text-transform: uppercase;
+}
+
+.About-Image{
+  border-radius: var(--BorderRadiusDekstop);
+  margin-left: auto;
+
+  @include mobile(768px)
+  {
+    border-radius: var(--BorderRadiusMobile);
+    width: 550px;
+  }
+}
+
+

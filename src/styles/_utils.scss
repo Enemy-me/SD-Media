@@ -8,6 +8,7 @@
   padding-inline: var(--container-padding);
 }
 
+
 .visually-hidden {
   position: absolute !important;
   width: 1px  !important;
@@ -21,6 +22,9 @@
   overflow: hidden  !important;
 }
 
+.color-accent{
+  color: var(--color-accent);
+}
 
 .Glass-menu{
 
@@ -48,7 +52,7 @@
 }
 
 .hidden-mobile {
-  @media (max-width: 1050px) {
+  @media (max-width: 768px) {
     display: none !important;
   }
 }

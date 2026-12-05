@@ -1,2 +1,98 @@
 
+@use "../abstracts" as *;
 
+.Site-Footer{
+
+  @include fluid-padding(padding-inline,240px,245px,1920,1440);
+
+  @include dekstop(1440px)
+  {
+    @include fluid-padding(padding-inline,245px,130px,1440,1050);
+  }
+  @include tablet(1050px)
+  {
+    @include fluid-padding(padding-inline,130px,60px,1050,768);
+  }
+  @include mobile(768px)
+  {
+    @include fluid-padding(padding-inline,60px,12px,768,400);
+  }
+
+  @include fluid-padding(padding-block,80px,50px,1920,1440);
+}
+
+.Contact-Card{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 1em;
+
+  @include fluid-padding(padding-block,83px,50px,1920,768);
+
+
+  border: var(--border);
+  //border-color: var(--color-accent);
+  border-radius: var(--border-radius);
+
+  .Contact-Response_status{
+     position: relative;
+
+     color: var(--color-subheadings);
+     @include fluid-text(var(--font_size-subheadings),16px,1920,400);
+
+     padding: 0.2em;
+     border-radius: var(--border-radius);
+
+     &:before{
+       position: absolute;
+       content: "";
+       display: inline-block;
+
+       left: -9%;
+       top: 38%;
+
+       width: 0.6em;
+       height: 0.6em;
+       border-radius: 50%;
+       background: var(--color-accent);
+       box-shadow: 0 0 0 5px var(--ColorAccentShadow);
+     }
+  }
+
+  .Contact-Title{
+    @include fluid-text(65px,33px,1920,400);
+  }
+
+  .Contact-Description{
+    color: var(--color-subheadings);
+    @include fluid-text(19px,16px,1920,1050);
+  }
+
+  .Contact-Button{
+    padding: var(--padding-button);
+
+    margin-top: 1.5rem;
+    transition-duration: 0.3s;
+
+
+    border-radius: var(--border-radius);
+    border: var(--border);
+
+    background-color: var(--ColorAccentShadow);
+
+    @include hover
+    {
+      transform: scale(1.04);
+      box-shadow:  0 0 2px 1px var(--color-accent);
+    }
+  }
+
+  .Contact-Сopyright{
+    margin-top: 2rem;
+    color: var(--color-subheadings);
+  }
+
+
+}

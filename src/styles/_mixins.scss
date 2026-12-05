@@ -4,23 +4,6 @@
 @use "sass:meta";
 
 
-@mixin hover {
-
-  @media (hover: hover) and (pointer: fine) {
-    &:is(:hover, :focus-visible) {
-      @content;
-    }
-  }
-
-  @media (hover: none), (pointer: coarse) {
-    &:is(:active, :focus-visible) {
-      transition-duration: 0s;
-      @content;
-    }
-  }
-}
-
-
 @mixin reset-link {
   color: inherit;
   text-decoration: none;
@@ -39,110 +22,114 @@
 }
 
 
-// FLUID TYPOGRAPHY
-@mixin fluid-text($max-size, $min-size, $max-width, $min-width) {
+// Динамический Текст
 
-  // 1. Проверка единиц измерения
-  @each $value in ($max-size, $min-size, $max-width, $min-width) {
-    @if meta.type-of($value) == "number" and math.unit($value) != "px" {
-      @error "Numeric arguments must use px. CSS variables are also supported.";
+
+@mixin fluid-text($max-size, $min-size, $max-width: 1920px, $min-width: 1440px) {
+
+  // 1. Проверяем размеры
+  @each $size in ($max-size, $min-size) {
+    $is-var: string.index("#{$size}", "var(") != null;
+
+    @if meta.type-of($size) == "number" {
+      @if math.unit($size) != "px" and math.unit($size) != "rem" {
+        @error "Font sizes must use px, rem or CSS variables.";
+      }
+    } @else if not $is-var {
+      @error "Font sizes must be numbers or CSS variables.";
     }
   }
 
-  // 2. Проверка диапазона ширины
-  @if meta.type-of($max-width) == "number" and
-      meta.type-of($min-width) == "number" {
-    @if $max-width <= $min-width {
-      @error "Maximum width must be greater than minimum width.";
-    }
+  // 2. Проверяем ширину экрана
+  @if meta.type-of($max-width) != "number" or meta.type-of($min-width) != "number" {
+    @error "Screen widths must be numbers.";
   }
 
-  // 3. Проверка размеров шрифта
-  @if meta.type-of($max-size) == "number" and
-      meta.type-of($min-size) == "number" {
-    @if $min-size <= 0px or $max-size < $min-size {
-      @error "Invalid fluid-text arguments.";
-    }
+  @if math.is-unitless($max-width) {
+    $max-width: $max-width * 1px;
+  } @else if math.unit($max-width) != "px" {
+    @error "Screen widths must use px.";
   }
 
-  // 4. Перевод PX в REM
-  $min-css-size: $min-size;
-  $max-css-size: $max-size;
-
-  @if meta.type-of($min-size) == "number" {
-    $min-css-size: math.div($min-size, 16px) * 1rem;
+  @if math.is-unitless($min-width) {
+    $min-width: $min-width * 1px;
+  } @else if math.unit($min-width) != "px" {
+    @error "Screen widths must use px.";
   }
 
-  @if meta.type-of($max-size) == "number" {
-    $max-css-size: math.div($max-size, 16px) * 1rem;
+  @if $max-width <= $min-width {
+    @error "Maximum width must be greater than minimum width.";
   }
 
-  // 5. Проверка статических значений
-  $static-values:
-     meta.type-of($max-size) == "number" and
-    meta.type-of($min-size) == "number" and
-    meta.type-of($max-width) == "number" and
-    meta.type-of($min-width) == "number";
+  $width-range: $max-width - $min-width;
 
-  @if $static-values {
+  // 3. Определяем CSS-переменные
+  $max-is-var: string.index("#{$max-size}", "var(") != null;
+  $min-is-var: string.index("#{$min-size}", "var(") != null;
 
-    // 6. Разница диапазонов
-    $width-difference: $max-width - $min-width;
-    $size-difference: $max-size - $min-size;
+  @if $max-is-var or $min-is-var {
 
-    // 7. Коэффициент роста
-    $slope: math.div($size-difference, $width-difference);
+    // Fallback для браузеров без поддержки Typed Arithmetic
+    font-size: #{$min-size};
 
-    // 8. Точка пересечения
-    $intersection: math.div(
-      $min-size - ($slope * $min-width),
-      16px
-    ) * 1rem;
-
-    // 9. Коэффициент VW
-    $vw-slope: $slope * 100;
-
-    // 10. Fluid clamp
-    $fluid: string.unquote(
-       "clamp(#{$min-css-size}, calc(#{$intersection} + #{$vw-slope}vw), #{$max-css-size})"
+    // Динамическая интерполяция
+    font-size: string.unquote(
+       "clamp(#{$min-size}, calc(#{$min-size} + (#{$max-size} - #{$min-size}) * ((100vw - #{$min-width}) / #{$width-range})), #{$max-size})"
     );
 
-    font-size: $fluid;
-
-  } @else {
-
-    // 11. Переменная для прогресса
-    $progress: null;
-
-    // 12. Расчёт ширины диапазона
-    @if meta.type-of($max-width) == "number" and
-        meta.type-of($min-width) == "number" {
-
-      $width-difference: $max-width - $min-width;
-
-      $progress: string.unquote(
-         "((100vw - #{$min-width}) / #{$width-difference})"
-      );
-
-    } @else {
-
-      $progress: string.unquote(
-         "((100vw - #{$min-width}) / (#{$max-width} - #{$min-width}))"
-      );
-
-    }
-
-    // 13. Динамическая Fluid Formula
-    $fluid: string.unquote(
-       "clamp(#{$min-css-size}, calc(#{$min-css-size} + (#{$max-css-size} - #{$min-css-size}) * #{$progress}), #{$max-css-size})"
-    );
-
-    // 14. Fallback
-    font-size: $min-css-size;
-
-    // 15. Поддержка CSS
-    @supports (font-size: clamp(1rem, 2vw, 2rem)) {
-      font-size: $fluid;
-    }
   }
+  @else {
+
+    // 4. Переводим размеры в px для расчёта
+    $max-px: $max-size;
+    $min-px: $min-size;
+
+    @if math.unit($max-size) == "rem" {
+      $max-px: math.div($max-size, 1rem) * 16px;
+    }
+
+    @if math.unit($min-size) == "rem" {
+      $min-px: math.div($min-size, 1rem) * 16px;
+    }
+
+    // 5. Рассчитываем наклон и базовый размер
+    $slope: math.div($max-px - $min-px, $width-range) * 100;
+
+    $base-px: $min-px - math.div($slope * $min-width, 100);
+
+    $base-rem: math.div($base-px, 16px) * 1rem;
+
+    // 6. Выводим адаптивный размер
+    font-size: clamp(
+       #{$min-size},
+       calc(#{$base-rem} + #{$slope}vw),
+       #{$max-size}
+    );
+  }
+}
+
+// Динамические Отступы
+
+@mixin fluid-padding($property, $max, $min, $max-screen: 1920, $min-screen: 1440) {
+
+  @if math.is-unitless($max-screen) {
+    $max-screen: $max-screen * 1px;
+  }
+
+  @if math.is-unitless($min-screen) {
+    $min-screen: $min-screen * 1px;
+  }
+
+  $slope: math.div(
+    $max - $min,
+    $max-screen - $min-screen
+  ) * 100;
+
+  $base: $min - math.div($slope * $min-screen, 100);
+
+  #{$property}: clamp(
+     #{$min},
+     calc(#{$base} + #{$slope}vw),
+     #{$max}
+  );
 }

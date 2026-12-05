@@ -1,0 +1,33 @@
+
+@mixin hover {
+
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:hover, :focus-visible) {
+      @content;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    &:is(:active, :focus-visible) {
+      transition-duration: 0s;
+      @content;
+    }
+  }
+}
+
+.Animation_text{
+  @keyframes move-to-top
+  {
+    from{
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to{
+      transform: translateY(0px);
+    }
+  }
+
+  animation: move-to-top 1s;
+  animation-delay: 0.2s;
+}

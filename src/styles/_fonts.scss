@@ -11,7 +11,7 @@
 }
 
 
-// Заголовки
+// Обычные Заголовки
 
 @font-face{
   font-family: "Manrope";
@@ -21,6 +21,7 @@
   font-weight: 500;
   font-display: swap;
 }
+
 
 // Текст
 
@@ -32,6 +33,20 @@
   font-weight: 300;
   font-display: swap;
 }
+
+// Локальные
+
+// Заголовок About-Me
+
+@font-face{
+  font-family: "BebasNeue";
+  src: url("/src/assets/fonts/BebasNeue-Regular.woff2") format("woff2");
+
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 
 
 
